@@ -1,8 +1,4 @@
-# <img src="public/sendora_icon_1771581450522.jpg" align="center" width="40"> Sendora
-
-<div align="center">
-  <img src="public/sendora.svg" alt="Sendora Banner" width="100%" />
-</div>
+# Sendora
 
 **The Ultimate Multi-Channel Bulk Messaging, Inbox & AI Auto-Reply Desktop App**
 Sendora is a premium desktop application for high-performance outreach across **WhatsApp, Telegram, Facebook Messenger, and Email** from a single place. Built on **Electron** and **React**, it handles bulk campaigns, two-way inboxes, AI auto-replies, scheduling, compliance, lead generation, and contact management — all running locally on your own machine.

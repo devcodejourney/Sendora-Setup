@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sendora | AI Omnichannel Marketing and CRM Desktop App Documentation</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Mobile sidebar overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-mark">
+                <span class="logo-icon"><i class="fa-solid fa-paper-plane"></i></span>
+                <span class="logo-text">Sendora</span>
+            </div>
+            <span class="version-badge">v1.2.1</span>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <div class="nav-group">
+                <span class="nav-group-label">Getting Started</span>
+                <a href="#overview" class="nav-link active" data-section="overview">
+                    <i class="fa-solid fa-house"></i> Overview
+                </a>
+                <a href="#package-contents" class="nav-link" data-section="package-contents">
+                    <i class="fa-solid fa-folder-open"></i> Package Contents
+                </a>
+                <a href="#requirements" class="nav-link" data-section="requirements">
+                    <i class="fa-solid fa-list-check"></i> Requirements
+                </a>
+                <a href="#quick-start" class="nav-link" data-section="quick-start">
+                    <i class="fa-solid fa-rocket"></i> Quick Start
+                </a>
+                <a href="#reviewer-setup" class="nav-link" data-section="reviewer-setup">
+                    <i class="fa-solid fa-clipboard-check"></i> Reviewer Setup
+                </a>
+                <a href="#annotated-setup" class="nav-link" data-section="annotated-setup">
+                    <i class="fa-solid fa-image"></i> Annotated Setup
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <span class="nav-group-label">Configuration</span>
+                <a href="#configuration" class="nav-link" data-section="configuration">
+                    <i class="fa-solid fa-sliders"></i> Branding & Config
+                </a>
+                <a href="#license-server" class="nav-link" data-section="license-server">
+                    <i class="fa-solid fa-key"></i> License Server
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <span class="nav-group-label">Features</span>
+                <a href="#channel-setup" class="nav-link" data-section="channel-setup">
+                    <i class="fa-solid fa-tower-broadcast"></i> Channel Setup
+                </a>
+                <a href="#ai-auto-reply" class="nav-link" data-section="ai-auto-reply">
+                    <i class="fa-solid fa-robot"></i> AI Auto-Reply
+                </a>
+                <a href="#cold-outreach-sequences" class="nav-link" data-section="cold-outreach-sequences">
+                    <i class="fa-solid fa-code-branch"></i> Follow-Up Sequences
+                </a>
+                <a href="#email-inbox" class="nav-link" data-section="email-inbox">
+                    <i class="fa-solid fa-inbox"></i> Email &amp; IMAP Inbox
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <span class="nav-group-label">Deployment</span>
+                <a href="#building" class="nav-link" data-section="building">
+                    <i class="fa-solid fa-hammer"></i> Building Installer
+                </a>
+                <a href="#developer" class="nav-link" data-section="developer">
+                    <i class="fa-solid fa-code"></i> Developer Notes
+                </a>
+                <a href="#api-reference" class="nav-link" data-section="api-reference">
+                    <i class="fa-solid fa-plug"></i> IPC/API Reference
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <span class="nav-group-label">Reference</span>
+                <a href="#legal" class="nav-link" data-section="legal">
+                    <i class="fa-solid fa-scale-balanced"></i> Legal & Compliance
+                </a>
+                <a href="#libraries" class="nav-link" data-section="libraries">
+                    <i class="fa-solid fa-cubes"></i> Third-Party Libraries
+                </a>
+                <a href="#support" class="nav-link" data-section="support">
+                    <i class="fa-solid fa-circle-question"></i> Troubleshooting
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#annotated-setup" class="footer-link">
+                <i class="fa-solid fa-download"></i> Installation Guide
+            </a>
+            <a href="#channel-setup" class="footer-link">
+                <i class="fa-solid fa-book-open"></i> User Guide
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content" id="mainContent">
+
+        <!-- Top bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="topbar-search" id="searchWrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search documentation..." autocomplete="off">
+                <kbd class="search-kbd">Ctrl+K</kbd>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            <div class="topbar-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="#top" class="back-to-top-btn" id="backToTop" aria-label="Back to top">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </a>
+            </div>
+        </header>
+
+        <!-- Content area -->
+        <div class="content-area" id="top">
+
+            <!-- Hero / Overview -->
+            <section class="doc-section hero-section" id="overview">
+                <div class="hero-badge">Desktop Application</div>
+                <h1 class="hero-title">Sendora | AI Omnichannel Marketing and CRM Desktop App</h1>
+                <p class="hero-description">
+                    <strong>Sendora</strong> is a premium Electron + React desktop application for multi-channel
+                    bulk messaging, two-way inboxes, AI auto-reply, scheduling, compliance, lead
+                    generation and contact management across <span class="channel-tag">WhatsApp</span>
+                    <span class="channel-tag">Telegram</span>
+                    <span class="channel-tag">Messenger</span>
+                    <span class="channel-tag">Instagram DM</span>
+                    <span class="channel-tag">TikTok</span>
+                    <span class="channel-tag">Email</span>
+                </p>
+                <div class="hero-meta">
+                    <div class="meta-card">
+                        <span class="meta-icon"><i class="fa-solid fa-code-branch"></i></span>
+                        <div>
+                            <span class="meta-label">Version</span>
+                            <span class="meta-value">1.0.0</span>
+                        </div>
+                    </div>
+                    <div class="meta-card">
+                        <span class="meta-icon"><i class="fa-brands fa-windows"></i></span>
+                        <div>
+                            <span class="meta-label">Platform</span>
+                            <span class="meta-value">Windows (NSIS)</span>
+                        </div>
+                    </div>
+                    <div class="meta-card">
+                        <span class="meta-icon"><i class="fa-solid fa-layer-group"></i></span>
+                        <div>
+                            <span class="meta-label">Stack</span>
+                            <span class="meta-value">Electron, React 19, Vite</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="legal-callout warning-callout">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div>
+                        <strong>Important:</strong> Please read <a href="#legal">Legal &amp; Acceptable Use</a> before
+                        deploying. Users are fully responsible for compliance with platform policies and anti-spam laws.
+                    </div>
+                </div>
+                <div class="legal-callout warning-callout">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <div>
+                        <strong>Third-party costs:</strong> Sendora does not include OpenAI, Anthropic Claude, Google Gemini,
+                        Mistral AI or Cohere credits. Users must create, fund and maintain their own paid accounts/API keys
+                        with those providers, and those services may charge separately for API usage.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Package Contents -->
+            <section class="doc-section" id="package-contents">
+                <h2 class="section-title">
+                    <span class="title-number">01</span>
+                    Package Contents
+                </h2>
+                <p>Here's what ships inside the Sendora package:</p>
+                <div class="code-block-wrapper">
+                    <div class="code-block-header">
+                        <span class="code-lang">Directory Structure</span>
+                        <button class="copy-btn" data-copy="package-tree">
+                            <i class="fa-regular fa-clipboard"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="code-block" id="package-tree"><code>Sendora/
+├── electron/
+├── src/
+├── build/
+├── public/
+├── package.json
+├── vite.config.js
+├── README.md
+├── documentation/
+└── CHANGELOG.md</code></pre>
+                </div>
+                <p class="note-text">Internal files are safe to remove if not needed for your deployment.</p>
+            </section>
+
+            <!-- Requirements -->
+            <section class="doc-section" id="requirements">
+                <h2 class="section-title">
+                    <span class="title-number">02</span>
+                    Requirements
+                </h2>
+                <div class="req-grid">
+                    <div class="req-card">
+                        <div class="req-icon"><i class="fa-brands fa-node-js"></i></div>
+                        <h3>Node.js</h3>
+                        <p>22 LTS or newer</p>
+                    </div>
+                    <div class="req-card">
+                        <div class="req-icon"><i class="fa-solid fa-box"></i></div>
+                        <h3>npm</h3>
+                        <p>Version 10 or newer</p>
+                    </div>
+                    <div class="req-card">
+                        <div class="req-icon"><i class="fa-brands fa-windows"></i></div>
+                        <h3>Windows</h3>
+                        <p>10 / 11 (64-bit recommended)</p>
+                    </div>
+                </div>
+                <div class="info-callout">
+                    <i class="fa-solid fa-key"></i>
+                    <div>
+                        Channel and AI features require the user's own credentials: SMTP mailbox, Facebook Page token,
+                        Telegram bot token or MTProto api_id/api_hash, optional WhatsApp Cloud API access, and paid/usage-billed
+                        AI provider API keys for OpenAI, Claude, Gemini, Mistral or Cohere.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Start -->
+            <section class="doc-section" id="quick-start">
+                <h2 class="section-title">
+                    <span class="title-number">03</span>
+                    Quick Start
+                </h2>
+                <p>Get Sendora running from source in two commands:</p>
+                <div class="code-block-wrapper">
+                    <div class="code-block-header">
+                        <span class="code-lang">Terminal</span>
+                        <button class="copy-btn" data-copy="quickstart-cmd">
+                            <i class="fa-regular fa-clipboard"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="code-block" id="quickstart-cmd"><code>npm install
+npm run electron:dev</code></pre>
+                </div>
+                <div class="cmd-table">
+                    <div class="cmd-row">
+                        <code>npm run dev</code>
+                        <span>UI only (no Electron)</span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>npm run lint</code>
+                        <span>Run code quality checks</span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>npm run build</code>
+                        <span>Production build with installer</span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>npm run build:dir</code>
+                        <span>Unpacked build (no installer)</span>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Reviewer Setup -->
+            <section class="doc-section" id="reviewer-setup">
+                <h2 class="section-title">
+                    <span class="title-number">04</span>
+                    Reviewer Setup Checklist
+                </h2>
+                <p>This section lists the required setup areas in one place for reviewers and buyers.</p>
+
+                <h3>Installation</h3>
+                <ol class="steps-list">
+                    <li>
+                        <span class="step-num">1</span>
+                        <div>Install <strong>Node.js 22 LTS or newer</strong> and npm 10 or newer.</div>
+                    </li>
+                    <li>
+                        <span class="step-num">2</span>
+                        <div>Open the <code>Sendora/</code> project folder in a terminal and run <code>npm install</code>.</div>
+                    </li>
+                    <li>
+                        <span class="step-num">3</span>
+                        <div>Start the desktop app in development mode with <code>npm run electron:dev</code>, or install the generated Windows setup file from <code>release/</code>.</div>
+                    </li>
+                </ol>
+
+                <h3>Login</h3>
+                <p>Sendora does not use a username/password account login. On first launch the app opens the activation window. Enter a valid license key to unlock sending and premium features. Without activation the app remains in limited/view-only mode.</p>
+
+                <h3>License Activation</h3>
+                <p>License validation is handled by the configured Google Apps Script URL in <code>Sendora/electron/appConfig.js</code>. Add the buyer license key to the Google Sheet license database, deploy the Apps Script as a web app, then paste the <code>/exec</code> URL into <code>LICENSE_SERVER_URL</code>. The user enters the license key in the activation popup when the app starts.</p>
+
+                <h3>Settings Location</h3>
+                <div class="info-callout">
+                    <i class="fa-solid fa-sliders"></i>
+                    <div>
+                        <strong>Where is Settings?</strong> In the left app sidebar, open the <strong>Channels</strong> section. Each channel has its own nested Settings tab:
+                        <code>WhatsApp &gt; Settings</code>, <code>Messenger &gt; Settings</code>, <code>Instagram DM &gt; Settings</code>, <code>TikTok &gt; Settings</code>, <code>Telegram &gt; Settings</code>, and <code>Email &gt; Settings</code>.
+                        AI configuration is a separate main sidebar item named <code>AI Settings</code> under <strong>General</strong>.
+                    </div>
+                </div>
+
+                <h3>Email Setup</h3>
+                <p>Open <code>Email &gt; Settings</code> from the left sidebar. Enter the SMTP host, port, secure/TLS option, sender email, username, and password or app password supplied by the email provider. Click the test connection button first, then save the settings. Email sending will not work until SMTP credentials are valid.</p>
+
+                <h3>AI Setup</h3>
+                <p>Open <code>AI Settings</code> from the left sidebar under General. Add your own paid API key for OpenAI, Claude, Gemini, Mistral, or Cohere, choose the provider/model, test the connection, and enable auto-reply for the required channels. Sendora does not include free AI credits or built-in provider accounts.</p>
+
+                <h3>Database</h3>
+                <p>Sendora is a local-first Electron desktop app. Runtime data is stored in Electron <code>app.getPath('userData')</code> as JSON files, including contacts, contact lists, templates, history, activation data, email settings, AI settings, channel settings, campaigns, and logs. Secrets such as API keys, SMTP passwords, and channel tokens are encrypted before they are saved locally.</p>
+
+                <h3>Build</h3>
+                <p>Run <code>npm run build</code> inside the <code>Sendora/</code> folder to create the production frontend and Windows NSIS installer. The installer output is written to <code>Sendora/release/</code>. Use <code>npm run build:dir</code> when you need an unpacked build for testing.</p>
+
+                <h3>Troubleshooting</h3>
+                <div class="detail-table">
+                    <div><strong>Settings menu not visible</strong><span>Expand a channel from the left sidebar first. Settings is nested under WhatsApp, Messenger, Instagram DM, TikTok, Telegram and Email. AI Settings is a separate General menu item.</span></div>
+                    <div><strong>License key rejected</strong><span>Confirm the Apps Script <code>/exec</code> URL, Google Sheet license row, license status, and web app access permissions.</span></div>
+                    <div><strong>Email test fails</strong><span>Use the provider's SMTP host/port and an app password if 2FA is enabled. Check TLS/SSL settings.</span></div>
+                    <div><strong>AI reply fails</strong><span>Check that the provider key is active, billing is enabled, the selected model exists, and the key has enough quota.</span></div>
+                    <div><strong>Build fails</strong><span>Delete old <code>dist/</code> and <code>release/</code> folders if needed, reinstall dependencies with <code>npm install</code>, then run <code>npm run build</code> again.</span></div>
+                </div>
+            </section>
+            <!-- Annotated Setup -->
+            <section class="doc-section" id="annotated-setup">
+                <h2 class="section-title">
+                    <span class="title-number">04</span>
+                    Annotated Setup Screenshots
+                </h2>
+                <p>Use these annotated screenshots as a visual setup checklist for buyers and support staff.</p>
+
+                <div class="screenshot-grid">
+                    <figure class="shot-card">
+                        <img src="assets/screenshots/1.1_activate%20process.png" alt="License activation process screen">
+                        <figcaption><strong>1. Activation and security:</strong> enter the buyer license key, complete activation, set safe delays, and confirm that credentials are encrypted locally.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="assets/screenshots/10_.png" alt="Dashboard showing omnichannel marketing and CRM tools">
+                        <figcaption><strong>2. Channel readiness:</strong> verify each channel card before sending. A campaign should only run after the required account or API token is connected.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="assets/screenshots/11_prompt%20for%20AI.png" alt="AI prompt and auto-reply settings screen">
+                        <figcaption><strong>3. AI provider setup:</strong> add the user's own OpenAI, Claude, Gemini, Mistral or Cohere key, select a model, test the connection, then enable auto-reply.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="assets/screenshots/08_Scheduled%20Campaigns.png" alt="Scheduled campaigns screen with campaign controls">
+                        <figcaption><strong>4. Campaign launch:</strong> choose an opted-in audience, select a template, configure randomized delay/throttle settings, and monitor per-recipient progress.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="assets/screenshots/03_inbox.png" alt="Unified inbox with message conversations and reply tools">
+                        <figcaption><strong>5. Inbox workflow:</strong> review incoming WhatsApp, Telegram, Messenger, Instagram DM, and TikTok conversations, reply manually, and check AI replies in the conversation history.</figcaption>
+                    </figure>
+                    <figure class="shot-card">
+                        <img src="assets/screenshots/04_Lead%20Finder.png" alt="Lead Finder scan and enrichment workflow">
+                        <figcaption><strong>6. Lead Finder:</strong> search public sources, enrich business websites for email/WhatsApp, then push qualified leads into CRM lists while respecting local law.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- Configuration -->
+            <section class="doc-section" id="configuration">
+                <h2 class="section-title">
+                    <span class="title-number">05</span>
+                    Branding &amp; Configuration
+                </h2>
+                <p>Make Sendora yours by editing two key files.</p>
+
+                <h3>Branding</h3>
+                <div class="file-path"><i class="fa-solid fa-file-code"></i> src/config/branding.js</div>
+                <div class="code-block-wrapper">
+                    <div class="code-block-header">
+                        <span class="code-lang">JavaScript</span>
+                        <button class="copy-btn" data-copy="branding-code">
+                            <i class="fa-regular fa-clipboard"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="code-block" id="branding-code"><code>export const BRANDING = {
+  appName: "Sendora",
+  licenseWhatsappNumber: "8801XXXXXXXXX",
+  licenseWhatsappMessage: "Hello, I want license key",
+  support: {
+    telegram: "https://t.me/yourchannel",
+    youtube: "https://youtube.com/@yourchannel",
+    email: "support@yourdomain.com"
+  }
+};</code></pre>
+                </div>
+
+                <h3>License Server URL</h3>
+                <div class="file-path"><i class="fa-solid fa-file-code"></i> electron/appConfig.js</div>
+                <div class="code-block-wrapper">
+                    <div class="code-block-header">
+                        <span class="code-lang">JavaScript</span>
+                        <button class="copy-btn" data-copy="appconfig-code">
+                            <i class="fa-regular fa-clipboard"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="code-block" id="appconfig-code"><code>export const LICENSE_SERVER_URL =
+  "https://script.google.com/macros/s/XXXX/exec";</code></pre>
+                </div>
+            </section>
+
+            <!-- License Server -->
+            <section class="doc-section" id="license-server">
+                <h2 class="section-title">
+                    <span class="title-number">06</span>
+                    License Server Setup
+                </h2>
+                <p>Sendora validates license keys against a Google Sheet via a lightweight Google Apps Script Web App.</p>
+                <ol class="steps-list">
+                    <li>
+                        <span class="step-num">1</span>
+                        <div>
+                            <strong>Create a Google Sheet</strong> and add the following columns in <strong>Row 1</strong>:
+                            <br>
+                            <code>Key</code> | <code>Status</code> | <code>Type</code> | <code>Days</code> | <code>Tokens</code> | <code>Activated Date</code> | <code>Expiry Date</code> (optional)
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-num">2</span>
+                        <div>
+                            <strong>Add your License Keys</strong> in Row 2 onwards (e.g. <code>SENDORA-PRO-2026-KEY</code>, Status: <code>Active</code>, Type: <code>Lifetime</code>, Days: <code>36500</code>).
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-num">3</span>
+                        <div>
+                            In your Google Sheet, open <strong>Extensions &gt; Apps Script</strong> and paste the server script below into <code>Code.gs</code>:
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="code-block" style="margin: 16px 0;">
+                    <div class="code-header">
+                        <span><i class="fa-solid fa-code"></i> Code.gs (Google Apps Script)</span>
+                    </div>
+                    <pre style="max-height: 400px; overflow-y: auto;"><code>/**
+ * ============================================================================
+ * SENDORA - Google Apps Script License &amp; Activation Server
+ * ============================================================================
+ * 
+ * SETUP INSTRUCTIONS:
+ * 1. Open your Google Sheet where license keys are stored.
+ * 2. In Row 1 (Header row), recommended column names:
+ *    Column A: Key (or License Key)
+ *    Column B: Status (Active / Expired / Revoked)
+ *    Column C: Type (e.g. Lifetime, Yearly, Monthly, Premium)
+ *    Column D: Days (e.g. 365 for 1 year, 30 for 1 month, or leave blank for Lifetime)
+ *    Column E: Tokens (e.g. 100000 or leave blank)
+ *    Column F: Activated Date (auto-filled on first activation)
+ *    Column G: Expiry Date (optional, auto-filled or manual)
+ * 
+ * 3. In the Google Sheet top menu, go to: Extensions &gt; Apps Script
+ * 4. Paste this entire code into Code.gs (replace all existing code).
+ * 5. Click the Save icon (Ctrl+S).
+ * 6. Click Deploy &gt; Manage deployments &gt; Click Edit (pencil icon ✏️)
+ *    - Version: "New version"
+ *    - Execute as: "Me"
+ *    - Who has access: "Anyone"  &lt;--- ⚠️ MUST BE "Anyone"
+ * 7. Click Deploy.
+ * ============================================================================
+ */
+
+function doGet(e) {
+  return handleRequest(e, 'GET');
+}
+
+function doPost(e) {
+  return handleRequest(e, 'POST');
+}
+
+function parseDateValue(val) {
+  if (!val) return null;
+  if (val instanceof Date) {
+    return isNaN(val.getTime()) ? null : val;
+  }
+  var s = val.toString().trim();
+  if (!s) return null;
+  var d = new Date(s);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function handleRequest(e, method) {
+  try {
+    var params = {};
+    
+    // Extract parameters from GET or POST
+    if (e &amp;&amp; e.parameter) {
+      params = e.parameter;
+    }
+    
+    if (e &amp;&amp; e.postData &amp;&amp; e.postData.contents) {
+      try {
+        var postJson = JSON.parse(e.postData.contents);
+        for (var k in postJson) {
+          params[k] = postJson[k];
+        }
+      } catch (jsonErr) {}
+    }
+    
+    var key = (params.key || params.license || params.code || '').toString().trim();
+    var action = (params.action || 'verify').toString().trim().toLowerCase();
+    
+    if (!key) {
+      return jsonResponse({
+        success: false,
+        message: 'Missing license key parameter.'
+      });
+    }
+    
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    var data = sheet.getDataRange().getValues();
+    
+    if (data.length &lt; 2) {
+      return jsonResponse({
+        success: false,
+        message: 'No license keys found in Google Sheet.'
+      });
+    }
+    
+    // Find column indexes based on headers in Row 1
+    var headers = data[0].map(function(h) { return (h || '').toString().trim().toLowerCase(); });
+    
+    var keyCol = headers.findIndex(function(h) { return h.includes('key') || h.includes('license') || h.includes('code'); });
+    var statusCol = headers.findIndex(function(h) { return h.includes('status') || h.includes('state') || h.includes('active'); });
+    var typeCol = headers.findIndex(function(h) { return h.includes('type') || h.includes('plan') || h.includes('tier'); });
+    var daysCol = headers.findIndex(function(h) { return (h.includes('day') || h.includes('duration') || h.includes('validity')) &amp;&amp; !h.includes('expir'); });
+    var tokensCol = headers.findIndex(function(h) { return h.includes('token') || h.includes('credit'); });
+    
+    // Explicit expiry date column (e.g. "Expiry Date", "Expire Date", "Expires At", "Valid Until"):
+    var expiryCol = headers.findIndex(function(h) {
+      return h.includes('expir') || h.includes('valid until') || h.includes('valid till') || h.includes('end date');
+    });
+
+    // Activated date column (e.g. "Activated Date", "Activated At", "Activation Date"):
+    var activatedAtCol = headers.findIndex(function(h) {
+      return (h.includes('activat') || h.includes('start') || h.includes('created')) &amp;&amp; !h.includes('expir');
+    });
+    if (activatedAtCol === -1) {
+      activatedAtCol = headers.findIndex(function(h) { return h.includes('date') &amp;&amp; !h.includes('expir'); });
+    }
+    
+    if (keyCol === -1) keyCol = 0; // Default Column A
+    if (statusCol === -1) statusCol = 1; // Default Column B
+    if (typeCol === -1) typeCol = 2; // Default Column C
+    if (daysCol === -1) daysCol = 3; // Default Column D
+    if (tokensCol === -1) tokensCol = 4; // Default Column E
+    
+    var foundRowIndex = -1;
+    var rowData = null;
+    
+    for (var r = 1; r &lt; data.length; r++) {
+      var rowKey = (data[r][keyCol] || '').toString().trim();
+      if (rowKey &amp;&amp; (rowKey.toLowerCase() === key.toLowerCase())) {
+        foundRowIndex = r;
+        rowData = data[r];
+        break;
+      }
+    }
+    
+    if (foundRowIndex === -1 || !rowData) {
+      return jsonResponse({
+        success: false,
+        message: 'Invalid license key: "' + key + '". Key not found in Google Sheet.'
+      });
+    }
+    
+    var currentStatus = (rowData[statusCol] || '').toString().trim();
+    var statusLower = currentStatus.toLowerCase();
+    
+    // 1. Check if manually marked inactive/revoked/expired/blocked/disabled
+    if (['inactive', 'revoked', 'expired', 'blocked', 'disabled', 'banned'].indexOf(statusLower) !== -1) {
+      return jsonResponse({
+        success: false,
+        message: 'License key status is "' + currentStatus + '". Access denied.'
+      });
+    }
+    
+    // License Type
+    var type = (rowData[typeCol] || 'Premium').toString().trim() || 'Premium';
+    
+    // Expiry Days
+    var rawDays = rowData[daysCol];
+    var days = 36500; // Default: Lifetime (100 years)
+    var hasValidDays = false;
+    if (rawDays !== undefined &amp;&amp; rawDays !== null &amp;&amp; rawDays !== '') {
+      var parsedDays = parseInt(rawDays, 10);
+      if (!isNaN(parsedDays) &amp;&amp; parsedDays &gt; 0) {
+        days = parsedDays;
+        hasValidDays = true;
+      }
+    }
+    
+    // Tokens
+    var tokens = 100000;
+    var rawTokens = rowData[tokensCol];
+    if (rawTokens !== undefined &amp;&amp; rawTokens !== null &amp;&amp; rawTokens !== '') {
+      var parsedTokens = parseInt(rawTokens, 10);
+      if (!isNaN(parsedTokens) &amp;&amp; parsedTokens &gt;= 0) {
+        tokens = parsedTokens;
+      }
+    }
+    
+    var now = new Date();
+    
+    // Read existing dates
+    var activatedDate = (activatedAtCol !== -1 &amp;&amp; rowData[activatedAtCol]) ? parseDateValue(rowData[activatedAtCol]) : null;
+    var explicitExpiryDate = (expiryCol !== -1 &amp;&amp; rowData[expiryCol]) ? parseDateValue(rowData[expiryCol]) : null;
+    
+    // Calculate effective expiry date
+    var effectiveExpiryDate = null;
+    if (explicitExpiryDate) {
+      effectiveExpiryDate = explicitExpiryDate;
+    } else if (activatedDate &amp;&amp; hasValidDays) {
+      effectiveExpiryDate = new Date(activatedDate.getTime() + (days * 24 * 60 * 60 * 1000));
+    }
+    
+    // 2. STRICT DATE EXPIRY CHECK:
+    // If effective expiry date exists and current time has passed it:
+    if (effectiveExpiryDate &amp;&amp; now.getTime() &gt; effectiveExpiryDate.getTime()) {
+      // Auto-update status cell in Sheet to "Expired"
+      if (statusCol !== -1 &amp;&amp; statusLower !== 'expired') {
+        sheet.getRange(foundRowIndex + 1, statusCol + 1).setValue('Expired');
+      }
+      var expiryFormatted = effectiveExpiryDate.toISOString().slice(0, 10);
+      return jsonResponse({
+        success: false,
+        message: 'License key expired on ' + expiryFormatted + '. Access denied.',
+        data: {
+          key: rowData[keyCol].toString().trim(),
+          status: 'Expired',
+          expiryDate: effectiveExpiryDate.toISOString()
+        }
+      });
+    }
+    
+    // 3. First time activation: Auto-update status to "Active" and record date
+    var isNew = (statusLower === '' || statusLower === 'new' || statusLower === 'pending' || statusLower === 'unused' || statusLower === 'valid');
+    if (isNew) {
+      sheet.getRange(foundRowIndex + 1, statusCol + 1).setValue('Active');
+      if (activatedAtCol !== -1 &amp;&amp; !activatedDate) {
+        activatedDate = now;
+        sheet.getRange(foundRowIndex + 1, activatedAtCol + 1).setValue(now.toISOString().slice(0, 10));
+      }
+      if (expiryCol !== -1 &amp;&amp; !explicitExpiryDate &amp;&amp; hasValidDays) {
+        effectiveExpiryDate = new Date(now.getTime() + (days * 24 * 60 * 60 * 1000));
+        sheet.getRange(foundRowIndex + 1, expiryCol + 1).setValue(effectiveExpiryDate.toISOString().slice(0, 10));
+      }
+    }
+    
+    if (!effectiveExpiryDate) {
+      var baseDate = activatedDate || now;
+      effectiveExpiryDate = new Date(baseDate.getTime() + (days * 24 * 60 * 60 * 1000));
+    }
+    
+    // Deduct token action
+    if (action === 'deduct_tokens' &amp;&amp; tokensCol !== -1) {
+      var newTokens = Math.max(0, tokens - 1);
+      sheet.getRange(foundRowIndex + 1, tokensCol + 1).setValue(newTokens);
+      tokens = newTokens;
+      return jsonResponse({
+        success: true,
+        message: 'Tokens deducted successfully.',
+        data: { tokens: newTokens }
+      });
+    }
+    
+    return jsonResponse({
+      success: true,
+      message: 'License validated successfully.',
+      data: {
+        key: rowData[keyCol].toString().trim(),
+        status: 'Active',
+        type: type,
+        days: days,
+        activatedAt: (activatedDate || now).toISOString(),
+        expiryDate: effectiveExpiryDate.toISOString(),
+        tokens: tokens,
+        initialTokens: tokens
+      }
+    });
+    
+  } catch (err) {
+    return jsonResponse({
+      success: false,
+      message: 'License script execution error: ' + err.toString()
+    });
+  }
+}
+
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+</code></pre>
+                </div>
+
+                <ol class="steps-list" start="4">
+                    <li>
+                        <span class="step-num">4</span>
+                        <div>
+                            <strong>Deploy as Web App</strong>:
+                            <br>
+                            Click <strong>Deploy &gt; New deployment</strong> &gt; Select <strong>Web app</strong>.
+                            <br>
+                            - Execute as: <strong>Me</strong>
+                            <br>
+                            - Who has access: <strong>Anyone</strong> (⚠️ <em>MUST be "Anyone" so Sendora can verify keys without Google login</em>).
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-num">5</span>
+                        <div>
+                            <strong>Copy the Web App URL</strong> (ends in <code>/exec</code>) and paste it into <code>electron/appConfig.js</code> (or set the <code>SENDORA_LICENSE_URL</code> environment variable).
+                        </div>
+                    </li>
+                </ol>
+
+                <div class="info-callout">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <div>Supported license types: <strong>Lifetime</strong>, <strong>Yearly</strong>, <strong>Monthly</strong>, <strong>Weekly</strong>. When a key expires (by Expiry Date or Days), the server automatically updates its status to <code>Expired</code> and blocks access.</div>
+                </div>
+            </section>
+
+            <!-- Channel Setup -->
+            <section class="doc-section" id="channel-setup">
+                <h2 class="section-title">
+                    <span class="title-number">07</span>
+                    Channel Setup
+                </h2>
+                <p>Sendora connects to six messaging channels. Each requires its own credentials or session:</p>
+                <div class="channel-grid">
+                    <div class="channel-card">
+                        <div class="channel-icon whatsapp"><i class="fa-brands fa-whatsapp"></i></div>
+                        <h3>WhatsApp</h3>
+                        <p>Connect via QR code scan or WhatsApp Cloud API token.</p>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon telegram"><i class="fa-brands fa-telegram"></i></div>
+                        <h3>Telegram</h3>
+                        <p>Bot API token or MTProto user login via GramJS.</p>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon messenger"><i class="fa-brands fa-facebook-messenger"></i></div>
+                        <h3>Messenger</h3>
+                        <p>Facebook Graph API with Page Access Token.</p>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon instagram"><i class="fa-brands fa-instagram" style="color: #E4405F;"></i></div>
+                        <h3>Instagram DM</h3>
+                        <p>Instagram Graph API with Access Token.</p>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon tiktok"><i class="fa-brands fa-tiktok" style="color: #FE2C55;"></i></div>
+                        <h3>TikTok</h3>
+                        <p>TikTok API credentials (Client ID, Secret, Token).</p>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon email"><i class="fa-solid fa-envelope"></i></div>
+                        <h3>Email</h3>
+                        <p>SMTP credentials (host, port, user, password).</p>
+                    </div>
+                </div>
+                <div class="detail-table">
+                    <div><strong>WhatsApp Direct</strong><span>QR scan through the desktop app; no API key, but it uses an unofficial WhatsApp Web implementation.</span></div>
+                    <div><strong>WhatsApp Cloud/API</strong><span>User's own endpoint/token from a WhatsApp API provider.</span></div>
+                    <div><strong>Telegram Bot</strong><span>Bot token from BotFather; the bot can only message users/chats it is allowed to reach.</span></div>
+                    <div><strong>Telegram User</strong><span>api_id, api_hash, phone login code, and optional 2FA password from the user's own Telegram account.</span></div>
+                    <div><strong>Messenger</strong><span>Facebook Page Access Token and page permission; replies are governed by Meta messaging rules.</span></div>
+                    <div><strong>Instagram DM</strong><span>Facebook Page Access Token and page permission for linked Instagram Business Account.</span></div>
+                    <div><strong>TikTok</strong><span>TikTok API Client Key, Client Secret, and Access Token.</span></div>
+                    <div><strong>Email</strong><span>SMTP host, port, username and password/app password from the user's mailbox provider.</span></div>
+                </div>
+            </section>
+
+            <!-- AI Auto-Reply -->
+            <section class="doc-section" id="ai-auto-reply">
+                <h2 class="section-title">
+                    <span class="title-number">08</span>
+                    AI Auto-Reply
+                </h2>
+                <p>Sendora supports multiple AI providers for intelligent auto-reply:</p>
+                <div class="ai-provider-grid">
+                    <div class="ai-chip">OpenAI</div>
+                    <div class="ai-chip">Anthropic Claude</div>
+                    <div class="ai-chip">Google Gemini</div>
+                    <div class="ai-chip">Mistral AI</div>
+                    <div class="ai-chip">Cohere</div>
+                </div>
+
+                <div class="legal-callout warning-callout">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <div>
+                        <strong>AI Features Requirement</strong><br>
+                        AI Auto-Reply and AI-related features require <em>your own</em> active API subscription and
+                        valid paid API keys from providers such as OpenAI, Anthropic (Claude), Google Gemini, Mistral,
+                        or Cohere.<br><br>
+                        Sendora does <strong>NOT</strong> include any free AI credits or built-in API access. Users must
+                        create and fund their own accounts with the respective AI providers to use these features. Usage,
+                        tokens, requests and subscriptions are billed externally by each provider.
+                    </div>
+                </div>
+
+                <div class="info-callout">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>All API keys are added inside the app and are <strong>encrypted locally</strong> on the user's
+                        device.</div>
+                </div>
+            </section>
+
+            <!-- Follow-Up Sequences -->
+            <section class="doc-section" id="cold-outreach-sequences">
+                <h2 class="section-title">
+                    <span class="title-number">09</span>
+                    Cold Outreach Follow-Up Sequences (Autoresponder)
+                </h2>
+                <p>Cold outreach success relies heavily on consistent, timed follow-ups. Sendora includes a restart-proof multi-step sequence engine with smart reply detection and AI/manual handover.</p>
+
+                <h3>Key Sequence Features</h3>
+                <div class="channel-grid">
+                    <div class="channel-card">
+                        <div class="channel-icon" style="background: rgba(37,99,235,0.1); color: #2563EB;"><i class="fa-solid fa-layer-group"></i></div>
+                        <h3>Multi-Step Drip Engine</h3>
+                        <p>Chain unlimited follow-ups (e.g. Day 0 initial message, Day 2 follow-up #1, Day 5 follow-up #2) with customizable delay timers.</p>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon" style="background: rgba(220,38,38,0.1); color: #DC2626;"><i class="fa-solid fa-hand"></i></div>
+                        <h3>Smart "Stop on Reply"</h3>
+                        <p>The sequence engine automatically stops further follow-ups for any prospect as soon as they reply, preventing awkward or spammy messages.</p>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon" style="background: rgba(16,185,129,0.1); color: #10B981;"><i class="fa-solid fa-robot"></i></div>
+                        <h3>AI / Manual Handover</h3>
+                        <p>When leads reply, either let AI automatically reply using your product catalog, or flag the prospect for 1-click sales team takeover.</p>
+                    </div>
+                    <div class="channel-card">
+                        <div class="channel-icon" style="background: rgba(124,58,237,0.1); color: #7C3AED;"><i class="fa-solid fa-envelope-open-text"></i></div>
+                        <h3>Native Email Threading</h3>
+                        <p>Follow-up emails are sent with <code>In-Reply-To</code> and <code>References</code> headers, keeping all replies neatly grouped in Gmail/Outlook threads.</p>
+                    </div>
+                </div>
+
+                <div class="info-callout">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <div><strong>Personalization &amp; Spintax:</strong> All sequence steps support dynamic variables (<code>{{name}}</code>, <code>{{firstName}}</code>, <code>{{company}}</code>, <code>{{email}}</code>) and Spintax variations (<code>{Hi|Hello|Hey}</code>) to maximize inbox deliverability.</div>
+                </div>
+            </section>
+
+            <!-- Two-Way Email Inbox -->
+            <section class="doc-section" id="email-inbox">
+                <h2 class="section-title">
+                    <span class="title-number">10</span>
+                    Two-Way IMAP Email Inbox
+                </h2>
+                <p>Sendora connects directly to your incoming mail server (IMAP) to provide an in-app email inbox for monitoring prospect replies and managing two-way conversations.</p>
+
+                <h3>Setting Up IMAP</h3>
+                <ol class="steps-list">
+                    <li>
+                        <span class="step-num">1</span>
+                        <div>
+                            Go to <strong>Email ➔ Settings</strong> in Sendora and scroll to <strong>Inbound Mail (IMAP)</strong>.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-num">2</span>
+                        <div>
+                            Click <strong>"Auto-fill from SMTP"</strong> to auto-populate host, port (993 SSL), username, and app password.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-num">3</span>
+                        <div>
+                            Click <strong>"Test IMAP Connection"</strong> to verify credentials, then click <strong>"Save All Email Settings"</strong>.
+                        </div>
+                    </li>
+                    <li>
+                        <span class="step-num">4</span>
+                        <div>
+                            Switch to <strong>Email ➔ Inbox</strong> to read incoming emails, inspect message threads, and use <strong>"Draft with AI"</strong> for instant 1-click replies.
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Building -->
+            <section class="doc-section" id="building">
+                <h2 class="section-title">
+                    <span class="title-number">11</span>
+                    Building the Installer
+                </h2>
+                <div class="code-block-wrapper">
+                    <div class="code-block-header">
+                        <span class="code-lang">Terminal</span>
+                        <button class="copy-btn" data-copy="build-cmd">
+                            <i class="fa-regular fa-clipboard"></i> Copy
+                        </button>
+                    </div>
+                    <pre class="code-block" id="build-cmd"><code>npm run build</code></pre>
+                </div>
+                <p>This produces:</p>
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-check"></i> Windows installer (<code>.exe</code>) via NSIS</li>
+                    <li><i class="fa-solid fa-check"></i> Auto-update metadata files</li>
+                    <li><i class="fa-solid fa-check"></i> Generated frontend files in <code>dist/</code> during local build only</li>
+                </ul>
+                <div class="legal-callout warning-callout">
+                    <i class="fa-solid fa-box-open"></i>
+                    <div>
+                        <strong>Marketplace package note:</strong> do not include the generated <code>dist/</code> folder in the
+                        CodeCanyon upload ZIP. Buyers can regenerate it with <code>npm run build</code>; the included installer
+                        output belongs in <code>release/</code>.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Developer -->
+            <section class="doc-section" id="developer">
+                <h2 class="section-title">
+                    <span class="title-number">12</span>
+                    Developer Notes
+                </h2>
+                <p>This section balances the feature overview with the technical implementation details needed for customization.</p>
+
+                <h3>Architecture</h3>
+                <div class="architecture-flow">
+                    <div><strong>React renderer</strong><span><code>src/</code> contains screens, components, CRM tools, inboxes, settings and campaign UI.</span></div>
+                    <div><strong>Preload bridge</strong><span><code>electron/preload.cjs</code> exposes a safe <code>window.electronAPI</code> wrapper for IPC calls and real-time listeners.</span></div>
+                    <div><strong>Electron main process</strong><span><code>electron/main.js</code> owns activation, encrypted settings, channel connections, inbox state, AI calls and file dialogs.</span></div>
+                    <div><strong>Automation modules</strong><span><code>electron/automation.js</code> handles campaigns, analytics, blocklist and warm-up state; <code>electron/sequences.js</code> handles cold outreach sequences; <code>electron/emailInbox.js</code> handles IMAP inbox sync; <code>electron/leadFinder.js</code> handles lead enrichment.</span></div>
+                    <div><strong>Local storage</strong><span>Runtime data is written under Electron <code>app.getPath('userData')</code>; secrets are encrypted before storage.</span></div>
+                </div>
+
+                <h3>Important Source Files</h3>
+                <div class="detail-table">
+                    <div><strong>src/App.jsx</strong><span>Main navigation shell and route/screen composition.</span></div>
+                    <div><strong>src/components/Sequences.jsx</strong><span>Cold outreach drip sequence builder, stop-on-reply automation and handover controls.</span></div>
+                    <div><strong>src/components/EmailInbox.jsx</strong><span>Two-way IMAP email inbox viewer, thread inspection and AI reply composer.</span></div>
+                    <div><strong>src/components/AISettings.jsx</strong><span>AI provider key manager, model selection and connection tests.</span></div>
+                    <div><strong>src/components/Campaigns.jsx</strong><span>Scheduled campaign UI and progress controls.</span></div>
+                    <div><strong>electron/main.js</strong><span>WhatsApp, Telegram, Messenger, Email, AI, CRM and activation IPC handlers.</span></div>
+                    <div><strong>electron/sequences.js</strong><span>Restart-proof cold outreach follow-up scheduling engine.</span></div>
+                    <div><strong>electron/emailInbox.js</strong><span>IMAP email listener and sync engine.</span></div>
+                    <div><strong>electron/appConfig.js</strong><span>Buyer-editable license server URL.</span></div>
+                    <div><strong>src/config/branding.js</strong><span>Buyer-editable app name and support contact details.</span></div>
+                </div>
+
+                <h3>Data and Security</h3>
+                <p>Contacts, templates, history, campaigns, blocklist and settings are stored locally. API keys and channel tokens are never hard-coded for buyers; they are entered inside the app, encrypted at rest, and sent only to the selected third-party provider when that feature is used.</p>
+            </section>
+
+            <!-- API Reference -->
+            <section class="doc-section" id="api-reference">
+                <h2 class="section-title">
+                    <span class="title-number">13</span>
+                    IPC/API Reference
+                </h2>
+                <p>Sendora is a desktop app, so its internal API is Electron IPC rather than public REST endpoints. Renderer code calls these through <code>window.electronAPI</code>.</p>
+
+                <div class="api-grid">
+                    <div class="api-card"><strong>Activation</strong><code>check-activation</code><code>activate-app</code><code>deactivate-app</code><code>reset-app</code></div>
+                    <div class="api-card"><strong>CRM & lists</strong><code>get-clients</code><code>save-clients</code><code>get-contact-lists</code><code>import-contact-lists</code></div>
+                    <div class="api-card"><strong>Campaigns</strong><code>campaign-list</code><code>campaign-create</code><code>campaign-pause</code><code>campaign-resume</code><code>campaign-cancel</code><code>campaign-run-now</code><code>campaign-retry-failed</code><code>campaign-delete</code></div>
+                    <div class="api-card"><strong>Sequences</strong><code>sequence-list</code><code>sequence-create</code><code>sequence-pause</code><code>sequence-resume</code><code>sequence-delete</code><code>sequence-manual-reply</code></div>
+                    <div class="api-card"><strong>Email & IMAP</strong><code>email-inbox-list</code><code>email-inbox-sync</code><code>email-test-imap</code><code>email-inbox-send-reply</code><code>send-email</code></div>
+                    <div class="api-card"><strong>WhatsApp</strong><code>get-wa-status</code><code>reconnect-wa</code><code>send-message</code><code>get-chats</code><code>send-chat-reply</code></div>
+                    <div class="api-card"><strong>Telegram</strong><code>telegram-connect</code><code>telegram-user-send-code</code><code>telegram-get-chats</code><code>telegram-send-message</code></div>
+                    <div class="api-card"><strong>Messenger</strong><code>messenger-connect</code><code>messenger-get-conversations</code><code>messenger-get-messages</code><code>messenger-send-reply</code></div>
+                    <div class="api-card"><strong>AI</strong><code>add-ai-key</code><code>set-active-ai-key</code><code>test-ai-connection</code><code>get-ai-logs</code></div>
+                    <div class="api-card"><strong>Compliance & analytics</strong><code>blocklist-add</code><code>automation-save-config</code><code>analytics-get</code><code>warmup-get-status</code></div>
+                    <div class="api-card"><strong>Lead Finder</strong><code>lead-enrich</code><code>leads-merge</code><code>leads-update</code><code>open-external</code></div>
+                </div>
+
+                <h3>Real-Time Events</h3>
+                <p>The preload bridge also exposes listener helpers for <code>wa-status</code>, <code>wa-new-message</code>, <code>telegram-new-message</code>, <code>messenger-new-message</code>, <code>email-new-inbound</code>, <code>sequence-update</code>, <code>sequence-reply-alert</code>, <code>campaign-update</code>, <code>analytics-updated</code> and <code>activation-changed</code>. Each listener returns an unsubscribe function so components can clean up safely.</p>
+            </section>
+
+            <!-- Legal -->
+            <section class="doc-section" id="legal">
+                <h2 class="section-title">
+                    <span class="title-number">14</span>
+                    Legal &amp; Acceptable Use
+                </h2>
+                <div class="legal-callout danger-callout">
+                    <i class="fa-solid fa-gavel"></i>
+                    <div>
+                        <ul>
+                            <li>The user is <strong>fully responsible</strong> for how Sendora is used.</li>
+                            <li>Unofficial WhatsApp automation <strong>may violate</strong> WhatsApp's Terms of Service.
+                            </li>
+                            <li>Lead scraping and data collection must comply with applicable regulations
+                                (<strong>GDPR</strong>, <strong>CCPA</strong>, etc.).</li>
+                            <li>AI, SMTP, Facebook, Telegram and WhatsApp API providers are external services with their
+                                own pricing, usage rules and account requirements.</li>
+                            <li>Sendora is provided <strong>as-is</strong> with no warranty of any kind.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Libraries -->
+            <section class="doc-section" id="libraries">
+                <h2 class="section-title">
+                    <span class="title-number">15</span>
+                    Third-Party Libraries
+                </h2>
+                <div class="lib-grid">
+                    <div class="lib-card">
+                        <span class="lib-name">Electron</span>
+                        <span class="lib-desc">Cross-platform desktop framework</span>
+                    </div>
+                    <div class="lib-card">
+                        <span class="lib-name">React 19</span>
+                        <span class="lib-desc">UI component library</span>
+                    </div>
+                    <div class="lib-card">
+                        <span class="lib-name">Vite</span>
+                        <span class="lib-desc">Build tool &amp; dev server</span>
+                    </div>
+                    <div class="lib-card">
+                        <span class="lib-name">Tailwind CSS v4</span>
+                        <span class="lib-desc">Utility-first CSS framework</span>
+                    </div>
+                    <div class="lib-card">
+                        <span class="lib-name">ImapFlow</span>
+                        <span class="lib-desc">Pure JS IMAP client for two-way email sync</span>
+                    </div>
+                    <div class="lib-card">
+                        <span class="lib-name">GramJS</span>
+                        <span class="lib-desc">Telegram MTProto client</span>
+                    </div>
+                    <div class="lib-card">
+                        <span class="lib-name">Nodemailer</span>
+                        <span class="lib-desc">Email sending via SMTP</span>
+                    </div>
+                    <div class="lib-card">
+                        <span class="lib-name">Framer Motion</span>
+                        <span class="lib-desc">Animation library for React</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Support -->
+            <section class="doc-section" id="support">
+                <h2 class="section-title">
+                    <span class="title-number">16</span>
+                    Troubleshooting &amp; FAQ
+                </h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Where is the Settings menu?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Open the left sidebar. Under <strong>Channels</strong>, expand WhatsApp, Messenger,
+                                Telegram, or Email, then click <strong>Settings</strong>. For AI, use the separate
+                                <strong>AI Settings</strong> item under General.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>License key not working?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Verify that your Google Apps Script is correctly deployed and the <code>/exec</code> URL
+                                in <code>electron/appConfig.js</code> matches. Also check that the sheet access is set
+                                to "Anyone".</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How do I change the app name and branding?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Edit <code>src/config/branding.js</code> — update <code>appName</code>, support links,
+                                and license WhatsApp number. Rebuild after changes.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>How do I update the license server URL?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Open <code>electron/appConfig.js</code> and replace the <code>LICENSE_SERVER_URL</code>
+                                value with your new Google Apps Script deployment URL.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Where can I get support?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Support channels are configured inside <code>branding.js</code> — Telegram, YouTube, and
+                                email. Contact through any of those for assistance.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="doc-footer">
+                <div class="footer-line"></div>
+                <p>Sendora Documentation &mdash; v1.2.1</p>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-check"></i>
+        <span>Copied to clipboard</span>
+    </div>
+
+    <script src="assets/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sendora Installer Return Codes & Troubleshooting Documentation</title>
+    <meta name="description" content="Official documentation for Sendora Windows NSIS installer exit and return codes for Microsoft Store, Intune, and Enterprise deployment.">
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .code-pill {
+            font-family: var(--font-mono);
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        .code-success {
+            background: rgba(0, 212, 170, 0.15);
+            color: #00d4aa;
+            border: 1px solid rgba(0, 212, 170, 0.3);
+        }
+        .code-warning {
+            background: rgba(240, 168, 48, 0.15);
+            color: #f0a830;
+            border: 1px solid rgba(240, 168, 48, 0.3);
+        }
+        .code-danger {
+            background: rgba(240, 72, 72, 0.15);
+            color: #f04848;
+            border: 1px solid rgba(240, 72, 72, 0.3);
+        }
+        .code-info {
+            background: rgba(59, 158, 255, 0.15);
+            color: #3b9eff;
+            border: 1px solid rgba(59, 158, 255, 0.3);
+        }
+        .return-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .return-table th, .return-table td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+            vertical-align: top;
+        }
+        .return-table th {
+            background: var(--bg-secondary);
+            color: var(--fg-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.5px;
+        }
+        .return-table tr:last-child td {
+            border-bottom: none;
+        }
+        .return-table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .badge-type {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+        .nav-back-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .back-link:hover {
+            color: var(--fg-primary);
+        }
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 20px 0 30px;
+        }
+        .spec-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 18px;
+        }
+        .spec-label {
+            font-size: 0.8rem;
+            color: var(--fg-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+        .spec-value {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--fg-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Mobile sidebar overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-mark">
+                <span class="logo-icon"><i class="fa-solid fa-paper-plane"></i></span>
+                <span class="logo-text">Sendora</span>
+            </div>
+            <span class="version-badge">v1.2.1</span>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <div class="nav-group">
+                <span class="nav-group-label">Documentation</span>
+                <a href="documentation.html" class="nav-link">
+                    <i class="fa-solid fa-arrow-left"></i> Full Documentation
+                </a>
+            </div>
+
+            <div class="nav-group">
+                <span class="nav-group-label">Installer Handling</span>
+                <a href="#overview" class="nav-link active" data-section="overview">
+                    <i class="fa-solid fa-circle-info"></i> Overview & Specs
+                </a>
+                <a href="#partner-center" class="nav-link" data-section="partner-center">
+                    <i class="fa-brands fa-microsoft"></i> Partner Center Guide
+                </a>
+                <a href="#standard-codes" class="nav-link" data-section="standard-codes">
+                    <i class="fa-solid fa-list-check"></i> Standard Return Codes
+                </a>
+                <a href="#miscellaneous-codes" class="nav-link" data-section="miscellaneous-codes">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Miscellaneous Codes
+                </a>
+                <a href="#installer-switches" class="nav-link" data-section="installer-switches">
+                    <i class="fa-solid fa-terminal"></i> Command-Line Switches
+                </a>
+                <a href="#troubleshooting" class="nav-link" data-section="troubleshooting">
+                    <i class="fa-solid fa-screwdriver-wrench"></i> Troubleshooting
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="documentation.html" class="footer-link">
+                <i class="fa-solid fa-book"></i> Sendora App Docs
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div style="font-weight: 600; font-size: 0.95rem; color: var(--fg-secondary);">
+                Microsoft Store &amp; Win32 Installer Handling
+            </div>
+            <div class="topbar-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <div class="nav-back-bar">
+                <a href="documentation.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Sendora Main Documentation
+                </a>
+                <span style="font-size: 0.85rem; color: var(--fg-muted);">Package Specification: NSIS EXE</span>
+            </div>
+
+            <!-- Page Title -->
+            <div class="section-header" style="margin-bottom: 24px;">
+                <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 8px;">
+                    Sendora Installer Return Codes &amp; Handling
+                </h1>
+                <p style="color: var(--fg-secondary); font-size: 1.05rem;">
+                    Official documentation for Microsoft Partner Center, Microsoft Intune, and Enterprise deployment. This page documents all return codes (exit codes), silent installation switches, and troubleshooting procedures for the Sendora Setup Windows executable.
+                </p>
+            </div>
+
+            <!-- SECTION: Overview & Specs -->
+            <section id="overview" class="doc-section active">
+                <h2 class="section-title"><i class="fa-solid fa-circle-info"></i> Installer Overview &amp; Technical Specifications</h2>
+                <p>
+                    Sendora is distributed as a self-contained 64-bit Windows executable built using the industry-standard <strong>NSIS (Nullsoft Scriptable Install System)</strong> framework. When the installer executes, it provides standardized return codes back to the parent calling process (e.g., Microsoft Store agent, Windows Package Manager / WinGet, or Microsoft Intune).
+                </p>
+
+                <div class="spec-grid">
+                    <div class="spec-card">
+                        <div class="spec-label">Installer Type</div>
+                        <div class="spec-value">Nullsoft Scriptable (NSIS) EXE</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-label">Architecture</div>
+                        <div class="spec-value">x64 (64-bit Windows)</div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-label">Silent Install Switch</div>
+                        <div class="spec-value"><code>/S</code></div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-label">Silent Uninstall Switch</div>
+                        <div class="spec-value"><code>/S</code></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Partner Center Quick Mapping -->
+            <section id="partner-center" class="doc-section">
+                <h2 class="section-title"><i class="fa-brands fa-microsoft"></i> Microsoft Partner Center Submission Mapping</h2>
+                <p>
+                    If you are submitting or updating Sendora in <strong>Microsoft Partner Center</strong> (under <em>Packages &gt; Installer handling</em>), enter the following values into the corresponding configuration fields:
+                </p>
+
+                <div class="cmd-table" style="margin-bottom: 24px;">
+                    <div class="cmd-row" style="background: var(--bg-secondary); font-weight: 600;">
+                        <span>Partner Center Field</span>
+                        <span>Value to Enter</span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>Silent install parameters</code>
+                        <span><code>/S</code></span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>Silent uninstall parameters</code>
+                        <span><code>/S</code></span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>Return code documentation URL</code>
+                        <span>This page URL (<code>https://devcodejourney.github.io/Sendora-Setup/documentation/installer-return-codes.html</code>)</span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>Success return code</code>
+                        <span><code>0</code></span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>Reboot required return code</code>
+                        <span><code>3010</code></span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>User cancelled return code</code>
+                        <span><code>1602</code> (or <code>1</code>)</span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>Another installation running</code>
+                        <span><code>1618</code></span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>Disk space full</code>
+                        <span><code>112</code></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Standard Return Codes -->
+            <section id="standard-codes" class="doc-section">
+                <h2 class="section-title"><i class="fa-solid fa-list-check"></i> Standard Microsoft Store Return Codes</h2>
+                <p>
+                    These return codes correspond to standard installation states mapped directly by Microsoft Store and Windows application management systems.
+                </p>
+
+                <table class="return-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 120px;">Exit Code</th>
+                            <th style="width: 130px;">Classification</th>
+                            <th>Description</th>
+                            <th>Recommended Store Behavior</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-pill code-success">0</span></td>
+                            <td><span class="badge-type" style="background: rgba(0,212,170,0.2); color:#00d4aa;">Success</span></td>
+                            <td><strong>Installation Completed Successfully.</strong> All application files, desktop shortcuts, and registries were written correctly.</td>
+                            <td>Mark installation as complete. App is ready to launch.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-warning">3010</span></td>
+                            <td><span class="badge-type" style="background: rgba(240,168,48,0.2); color:#f0a830;">Reboot</span></td>
+                            <td><strong>Success, Restart Required.</strong> The installation succeeded, but some system files were in use and a restart is needed to complete setup.</td>
+                            <td>Prompt user to restart their device to finalize installation.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-info">1602</span> / <span class="code-pill code-info">1223</span></td>
+                            <td><span class="badge-type" style="background: rgba(59,158,255,0.2); color:#3b9eff;">Cancelled</span></td>
+                            <td><strong>Installation Cancelled by User.</strong> The end user explicitly closed or aborted the setup wizard before completion.</td>
+                            <td>No error alert required. Keep download available for retry.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-danger">1618</span></td>
+                            <td><span class="badge-type" style="background: rgba(240,72,72,0.2); color:#f04848;">In Progress</span></td>
+                            <td><strong>Another Installation in Progress.</strong> Another Windows installer or setup task is active on the system.</td>
+                            <td>Wait for concurrent installation to complete, then retry.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-danger">112</span></td>
+                            <td><span class="badge-type" style="background: rgba(240,72,72,0.2); color:#f04848;">Disk Full</span></td>
+                            <td><strong>Insufficient Disk Space.</strong> The target installation volume lacks sufficient free storage space (minimum 500 MB required).</td>
+                            <td>Notify user to free up drive space before re-attempting setup.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-danger">1638</span></td>
+                            <td><span class="badge-type" style="background: rgba(240,72,72,0.2); color:#f04848;">Conflict</span></td>
+                            <td><strong>Newer Version Already Installed.</strong> A newer or identical build of Sendora is already installed on the system.</td>
+                            <td>Inform user that the latest version is already installed.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- SECTION: Miscellaneous Return Codes -->
+            <section id="miscellaneous-codes" class="doc-section">
+                <h2 class="section-title"><i class="fa-solid fa-triangle-exclamation"></i> Miscellaneous &amp; Custom EXE Return Codes</h2>
+                <p>
+                    Below is the complete reference table for all miscellaneous exit codes produced by the NSIS installer runtime or operating system underlying faults:
+                </p>
+
+                <table class="return-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;">Exit Code</th>
+                            <th style="width: 140px;">Identifier</th>
+                            <th>Root Cause</th>
+                            <th>Resolution / Recommended User Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="code-pill code-danger">1</span></td>
+                            <td><code>INSTALL_ABORT</code></td>
+                            <td>General installation failure or process terminated early by user or script error.</td>
+                            <td>Verify system requirements and retry setup with administrator rights.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-danger">2</span></td>
+                            <td><code>INSTALL_ERROR</code></td>
+                            <td>Installation aborted by installer script (e.g., prerequisite verification failed).</td>
+                            <td>Check Windows version compatibility (Windows 10/11 64-bit required).</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-danger">5</span></td>
+                            <td><code>ERROR_ACCESS_DENIED</code></td>
+                            <td>Access denied. Installer was unable to write to the destination directory or registry due to insufficient privileges.</td>
+                            <td>Run installer as Administrator or ensure user profile directory has write permissions.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-warning">740</span></td>
+                            <td><code>ELEVATION_REQUIRED</code></td>
+                            <td>The requested operation requires elevated administrator privileges (UAC prompt declined).</td>
+                            <td>Accept the Windows UAC (User Account Control) prompt when prompted.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-danger">1603</span></td>
+                            <td><code>FATAL_ERROR</code></td>
+                            <td>Fatal error during installation. Could be caused by locked existing application binaries.</td>
+                            <td>Ensure any running instance of Sendora is completely closed via Task Manager before reinstalling.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-danger">1601</span></td>
+                            <td><code>SERVICE_UNAVAILABLE</code></td>
+                            <td>Windows Installer service or essential system subsystem could not be accessed.</td>
+                            <td>Check that Windows Update / Windows Installer service is enabled and restart PC.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-danger">1624</span></td>
+                            <td><code>DATA_ERROR</code></td>
+                            <td>Error applying installer database transforms or corrupt download package.</td>
+                            <td>Re-download the installer binary to ensure checksum integrity.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-warning">1641</span></td>
+                            <td><code>REBOOT_INITIATED</code></td>
+                            <td>Installer completed successfully and initiated a system restart.</td>
+                            <td>Allow system reboot to complete.</td>
+                        </tr>
+                        <tr>
+                            <td><span class="code-pill code-danger">350</span></td>
+                            <td><code>REBOOT_PENDING</code></td>
+                            <td>A previous Windows Update or installation requires a reboot before new software can be installed.</td>
+                            <td>Restart your PC and run Sendora Setup again.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- SECTION: Command Line Switches -->
+            <section id="installer-switches" class="doc-section">
+                <h2 class="section-title"><i class="fa-solid fa-terminal"></i> Supported Command-Line Switches</h2>
+                <p>
+                    The Sendora NSIS installer supports standard command-line arguments for automated or enterprise environments:
+                </p>
+
+                <div class="cmd-table">
+                    <div class="cmd-row">
+                        <code>/S</code>
+                        <span>Executes silent installation (suppresses all GUI dialogs and prompts). Case-sensitive.</span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>/D=C:\Target\Path</code>
+                        <span>Specifies custom destination directory. Must be the last parameter on command line without quotes.</span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>/allusers</code>
+                        <span>Installs for all users on the machine (requires administrative privileges).</span>
+                    </div>
+                    <div class="cmd-row">
+                        <code>/currentuser</code>
+                        <span>Installs for the current user only in <code>%LocalAppData%\Programs\Sendora</code>.</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 18px;">
+                    <h4 style="font-size: 0.95rem; margin-bottom: 8px;">Example Silent Enterprise Install Command:</h4>
+                    <div class="code-block-wrapper">
+                        <pre><code>Sendora-Setup.exe /S /allusers</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Troubleshooting & Support -->
+            <section id="troubleshooting" class="doc-section">
+                <h2 class="section-title"><i class="fa-solid fa-screwdriver-wrench"></i> Troubleshooting &amp; Contact Support</h2>
+                <p>
+                    If an installation error persists or returns an unlisted return code:
+                </p>
+                <ol style="margin-left: 20px; color: var(--fg-secondary); line-height: 1.8;">
+                    <li>Ensure you are running a supported 64-bit edition of <strong>Windows 10 (version 1809+) or Windows 11</strong>.</li>
+                    <li>Verify that existing Sendora processes are terminated via <code>Taskkill /F /IM Sendora.exe</code>.</li>
+                    <li>Temporarily disable third-party endpoint antivirus tools that may block NSIS extraction in temporary directories.</li>
+                    <li>Review Windows Event Viewer logs under <em>Application and Services Logs &gt; Microsoft &gt; Windows</em>.</li>
+                </ol>
+
+                <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px; margin-top: 24px;">
+                    <h4 style="margin-bottom: 8px; color: var(--fg-primary);"><i class="fa-solid fa-envelope"></i> Developer &amp; Vendor Support</h4>
+                    <p style="color: var(--fg-secondary); margin-bottom: 0;">
+                        Publisher: <strong>Dev Code Journey</strong><br>
+                        Contact Email: <a href="mailto:smshakilahammed400@gmail.com">smshakilahammed400@gmail.com</a><br>
+                        Repository: <a href="https://github.com/devcodejourney/Sendora-Setup" target="_blank">github.com/devcodejourney/Sendora-Setup</a>
+                    </p>
+                </div>
+            </section>
+
+            <footer class="doc-footer" style="margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; color: var(--fg-muted); font-size: 0.85rem;">
+                &copy; Sendora by Dev Code Journey. All rights reserved. Documented for Microsoft Store and Enterprise deployment compliance.
+            </footer>
+        </div>
+    </main>
+
+    <script src="assets/script.js"></script>
+</body>
+
+</html>
